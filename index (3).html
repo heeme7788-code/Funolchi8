@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>푸놀치 · 밥상 위의 심리학 | K-Healing Model</title>
+<meta name="description" content="푸드로 표현하고, 놀면, 치유가 치솟는다. 한국에서 탄생한 감각 기반 치유 모델, 푸놀치(PuNolChi).">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --ink:#0b1210;          /* near-black herbal green-black */
+    --ink-2:#111c18;
+    --slate:#16241f;
+    --moss:#10b981;         /* emerald accent */
+    --moss-deep:#0e7a5b;
+    --indigo:#4f46e5;
+    --amber:#f59e0b;
+    --cream:#f4f3ec;
+    --paper:#e9ebe3;
+    --muted:#8ba396;
+    --line:rgba(233,235,227,.12);
+    --shadow:0 30px 80px -30px rgba(0,0,0,.7);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+  body{
+    font-family:'Pretendard',system-ui,sans-serif;
+    background:var(--ink);
+    color:var(--cream);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--amber);color:var(--ink)}
+
+  /* ---------- NAV ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    padding:18px 0;transition:background .4s,backdrop-filter .4s,padding .4s;
+  }
+  header.scrolled{background:rgba(11,18,16,.82);backdrop-filter:blur(14px);padding:12px 0;border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.15rem;letter-spacing:-.02em}
+  .brand .dot{width:34px;height:34px;border-radius:50%;
+    background:radial-gradient(circle at 30% 30%,var(--moss),var(--moss-deep));
+    display:grid;place-items:center;font-size:1rem;box-shadow:0 0 24px -4px var(--moss)}
+  .nav-links{display:flex;gap:34px;align-items:center;font-size:.94rem;color:var(--muted);font-weight:500}
+  .nav-links a{transition:color .25s;position:relative}
+  .nav-links a:hover{color:var(--cream)}
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--moss);transition:width .3s}
+  .nav-links a:hover::after{width:100%}
+  .nav-cta{padding:10px 20px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:700;font-size:.9rem;transition:transform .2s,box-shadow .2s}
+  .nav-cta:hover{transform:translateY(-2px);box-shadow:0 12px 30px -10px rgba(244,243,236,.5)}
+  .burger{display:none;background:none;border:0;color:var(--cream);cursor:pointer}
+  @media(max-width:820px){.nav-links{display:none}.burger{display:block}}
+
+  /* ---------- HERO ---------- */
+  .hero{position:relative;padding:190px 0 120px;overflow:hidden}
+  .hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none}
+  .hero-glow span{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5}
+  .g1{width:520px;height:520px;background:var(--moss-deep);top:-120px;right:-120px;opacity:.35}
+  .g2{width:420px;height:420px;background:var(--indigo);bottom:-160px;left:-140px;opacity:.28}
+  .g3{width:280px;height:280px;background:var(--amber);top:40%;left:52%;opacity:.14}
+  .hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--moss);font-weight:700;margin-bottom:26px}
+  .eyebrow .pulse{width:8px;height:8px;border-radius:50%;background:var(--amber);box-shadow:0 0 0 0 var(--amber);animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(245,158,11,.6)}70%{box-shadow:0 0 0 12px rgba(245,158,11,0)}100%{box-shadow:0 0 0 0 rgba(245,158,11,0)}}
+  h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.05;letter-spacing:-.035em;font-weight:800}
+  h1 .accent{color:var(--moss);display:inline-block}
+  h1 .tilt{color:var(--amber)}
+  .hero p.lead{margin:28px 0 38px;font-size:1.15rem;color:#c8d6cd;max-width:520px}
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+  .btn-primary{padding:16px 32px;border-radius:999px;font-weight:700;font-size:1rem;
+    background:linear-gradient(135deg,var(--moss),var(--moss-deep));color:#04120c;
+    box-shadow:0 14px 40px -12px var(--moss);transition:transform .22s,box-shadow .22s}
+  .btn-primary:hover{transform:scale(1.05);box-shadow:0 20px 50px -12px var(--moss)}
+  .btn-ghost{padding:16px 26px;border-radius:999px;font-weight:600;color:var(--cream);border:1px solid var(--line);transition:border-color .25s,background .25s}
+  .btn-ghost:hover{border-color:var(--moss);background:rgba(16,185,129,.08)}
+
+  /* hero visual — the "5-minute table" plate */
+  .plate-card{position:relative;background:linear-gradient(160deg,var(--ink-2),var(--slate));
+    border:1px solid var(--line);border-radius:28px;padding:30px;box-shadow:var(--shadow)}
+  .plate-card .tag{position:absolute;top:-14px;right:24px;background:var(--amber);color:var(--ink);
+    font-weight:800;font-size:.78rem;padding:7px 14px;border-radius:999px;box-shadow:0 8px 20px -6px var(--amber)}
+  .plate{width:100%;aspect-ratio:1;border-radius:50%;position:relative;margin:6px auto 22px;
+    background:radial-gradient(circle at 50% 42%,#1c2f28 0%,#122019 70%,#0d1712 100%);
+    border:6px solid rgba(244,243,236,.08);box-shadow:inset 0 0 60px rgba(0,0,0,.6);
+    display:grid;place-items:center}
+  .plate .food{position:absolute;border-radius:50%;filter:blur(.3px)}
+  .f1{width:22%;height:22%;background:#ef4444;top:26%;left:24%;box-shadow:0 0 30px -6px #ef4444}
+  .f2{width:26%;height:26%;background:var(--moss);bottom:22%;left:34%;box-shadow:0 0 30px -6px var(--moss)}
+  .f3{width:18%;height:18%;background:var(--amber);top:32%;right:22%;box-shadow:0 0 26px -6px var(--amber)}
+  .f4{width:14%;height:14%;background:var(--indigo);bottom:30%;right:28%;box-shadow:0 0 22px -6px var(--indigo)}
+  .plate .core{width:52%;height:52%;border-radius:50%;border:1px dashed rgba(244,243,236,.14);
+    display:grid;place-items:center;text-align:center}
+  .plate .core b{font-size:1.9rem;color:var(--cream);letter-spacing:-.02em}
+  .plate .core small{display:block;color:var(--muted);font-size:.72rem;letter-spacing:.1em;margin-top:2px}
+  .float{animation:float 6s ease-in-out infinite}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .plate-meta{display:flex;justify-content:space-between;gap:12px}
+  .meta-item{flex:1;text-align:center}
+  .meta-item b{display:block;font-size:1.3rem;color:var(--moss)}
+  .meta-item span{font-size:.74rem;color:var(--muted)}
+
+  @media(max-width:820px){
+    .hero{padding:150px 0 80px}
+    .hero .wrap{grid-template-columns:1fr;gap:48px}
+    .hero-actions{justify-content:flex-start}
+  }
+
+  /* ---------- reveal ---------- */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ---------- section base ---------- */
+  section.block{padding:110px 0;position:relative}
+  .sec-head{max-width:640px;margin-bottom:56px}
+  .sec-eyebrow{font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--amber);font-weight:700;margin-bottom:16px}
+  h2{font-size:clamp(2rem,4vw,3rem);letter-spacing:-.03em;line-height:1.12;font-weight:800}
+  .sec-head p{margin-top:18px;color:#b6c7bd;font-size:1.08rem}
+
+  /* concept grid FEAT */
+  .feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .feat{background:var(--ink-2);border:1px solid var(--line);border-radius:20px;padding:30px 24px;transition:transform .3s,border-color .3s}
+  .feat:hover{transform:translateY(-6px);border-color:var(--moss)}
+  .feat .k{font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--moss),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .feat h3{margin:14px 0 8px;font-size:1.15rem;letter-spacing:-.01em}
+  .feat p{color:var(--muted);font-size:.92rem}
+  @media(max-width:820px){.feat-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:520px){.feat-grid{grid-template-columns:1fr}}
+
+  /* how it heals */
+  .heal{background:var(--ink-2)}
+  .heal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .heal-card{border-radius:24px;padding:34px 30px;position:relative;overflow:hidden;border:1px solid var(--line);background:var(--slate)}
+  .heal-card::before{content:"";position:absolute;inset:0;opacity:.14;transition:opacity .4s}
+  .heal-card:hover::before{opacity:.24}
+  .hc1::before{background:radial-gradient(circle at 20% 0,var(--indigo),transparent 60%)}
+  .hc2::before{background:radial-gradient(circle at 20% 0,var(--moss),transparent 60%)}
+  .hc3::before{background:radial-gradient(circle at 20% 0,var(--amber),transparent 60%)}
+  .heal-card .num{font-size:.8rem;letter-spacing:.2em;color:var(--muted);position:relative}
+  .heal-card h3{font-size:1.4rem;margin:16px 0 12px;letter-spacing:-.02em;position:relative}
+  .heal-card p{color:#b6c7bd;position:relative;font-size:.98rem}
+  @media(max-width:820px){.heal-grid{grid-template-columns:1fr}}
+
+  /* psychology — 3 pill benefits */
+  .psy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .psy{display:flex;gap:18px;align-items:flex-start;padding:26px;border-radius:18px;background:var(--ink-2);border:1px solid var(--line)}
+  .psy .heart{flex-shrink:0;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.3rem;background:rgba(16,185,129,.14)}
+  .psy h3{font-size:1.1rem;margin-bottom:6px}
+  .psy p{color:var(--muted);font-size:.9rem}
+  @media(max-width:820px){.psy-grid{grid-template-columns:1fr}}
+
+  /* five-minute band */
+  .band{background:linear-gradient(135deg,var(--moss-deep),#0a3f30);border-radius:32px;padding:64px 48px;position:relative;overflow:hidden}
+  .band::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:var(--amber);opacity:.16;filter:blur(70px);top:-80px;right:-40px}
+  .band .wrap-in{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .band h2{color:#eafff6}
+  .band p{color:#c7f0e2;margin-top:16px;font-size:1.05rem}
+  .steps{display:flex;flex-direction:column;gap:14px}
+  .step{display:flex;gap:16px;align-items:center;background:rgba(4,18,12,.35);border:1px solid rgba(234,255,246,.16);border-radius:16px;padding:16px 20px}
+  .step .n{width:34px;height:34px;border-radius:50%;background:var(--amber);color:var(--ink);font-weight:800;display:grid;place-items:center;flex-shrink:0}
+  .step b{font-size:1rem;color:#eafff6}
+  .step span{color:#a9d8c8;font-size:.86rem}
+  @media(max-width:820px){.band{padding:44px 26px}.band .wrap-in{grid-template-columns:1fr;gap:30px}}
+
+  /* fields of use */
+  .field-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .field{padding:28px 22px;border-radius:18px;border:1px solid var(--line);background:var(--ink-2);text-align:center;transition:background .3s,transform .3s}
+  .field:hover{transform:translateY(-5px);background:var(--slate)}
+  .field .ic{font-size:1.8rem;margin-bottom:12px}
+  .field b{display:block;font-size:1.02rem;margin-bottom:4px}
+  .field span{color:var(--muted);font-size:.84rem}
+  @media(max-width:820px){.field-grid{grid-template-columns:1fr 1fr}}
+
+  /* founder quote */
+  .founder{background:var(--ink-2)}
+  .quote-card{max-width:840px;margin:0 auto;text-align:center}
+  .quote-card .mark{font-size:4rem;color:var(--moss);line-height:.4;font-family:Georgia,serif}
+  .quote-card blockquote{font-size:clamp(1.5rem,3vw,2.2rem);letter-spacing:-.02em;line-height:1.4;font-weight:700;margin:20px 0 28px}
+  .quote-card blockquote .hl{color:var(--amber)}
+  .sig{display:flex;flex-direction:column;align-items:center;gap:4px}
+  .sig b{color:var(--moss)}
+  .sig span{color:var(--muted);font-size:.9rem}
+  .tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:40px}
+  .tag-pill{font-size:.82rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 15px;transition:color .25s,border-color .25s}
+  .tag-pill:hover{color:var(--moss);border-color:var(--moss)}
+
+  /* CTA final */
+  .final{text-align:center;padding:120px 0}
+  .final h2{max-width:720px;margin:0 auto}
+  .final p{color:#b6c7bd;margin:20px auto 40px;max-width:560px;font-size:1.08rem}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:50px 0 40px}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+  .foot .brand{font-size:1.05rem}
+  .foot-links{display:flex;gap:26px;color:var(--muted);font-size:.9rem}
+  .foot-links a:hover{color:var(--cream)}
+  .copy{color:var(--muted);font-size:.82rem;margin-top:24px}
+
+  /* mobile drawer */
+  .drawer{position:fixed;inset:0;z-index:60;background:rgba(11,18,16,.97);backdrop-filter:blur(10px);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:30px;font-size:1.4rem;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s}
+  .drawer.open{opacity:1;pointer-events:auto}
+  .drawer a{color:var(--cream)}
+  .drawer .close{position:absolute;top:24px;right:24px;background:none;border:0;color:var(--cream);font-size:2rem;cursor:pointer}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#top" class="brand"><span class="dot">푸</span>푸놀치</a>
+    <nav class="nav-links">
+      <a href="#concept">푸놀치란</a>
+      <a href="#heal">치유 원리</a>
+      <a href="#psychology">밥상 심리학</a>
+      <a href="#fields">활용 분야</a>
+    </nav>
+    <a href="#start" class="nav-cta">하루 5분 시작하기</a>
+    <button class="burger" aria-label="메뉴 열기" onclick="document.getElementById('drawer').classList.add('open')">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+    </button>
+  </div>
+</header>
+
+<div class="drawer" id="drawer">
+  <button class="close" aria-label="닫기" onclick="this.parentElement.classList.remove('open')">&times;</button>
+  <a href="#concept" onclick="closeDrawer()">푸놀치란</a>
+  <a href="#heal" onclick="closeDrawer()">치유 원리</a>
+  <a href="#psychology" onclick="closeDrawer()">밥상 심리학</a>
+  <a href="#fields" onclick="closeDrawer()">활용 분야</a>
+  <a href="#start" onclick="closeDrawer()" style="color:var(--moss)">하루 5분 시작하기</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-glow">
+    <span class="g1"></span><span class="g2"></span><span class="g3"></span>
+  </div>
+  <div class="wrap">
+    <div class="hero-text">
+      <span class="eyebrow"><span class="pulse"></span>K-HEALING MODEL · 밥상 위의 심리학</span>
+      <h1>푸드로 <span class="accent">표현하고</span>,<br>놀면, 치유가<br><span class="tilt">치~솟는다</span></h1>
+      <p class="lead">시각·촉각·후각으로 감정을 깨우는 감각 기반 치유. 한국에서 탄생한 푸드표현예술치료, 푸놀치로 하루 5분의 마음 회복을 경험하세요.</p>
+      <div class="hero-actions">
+        <a href="#start" class="btn-primary">하루 5분 밥상 시작하기</a>
+        <a href="#concept" class="btn-ghost">푸놀치가 궁금해요</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="plate-card float">
+        <span class="tag">5분 밥상 · LIVE</span>
+        <div class="plate">
+          <span class="food f1"></span><span class="food f2"></span>
+          <span class="food f3"></span><span class="food f4"></span>
+          <div class="core"><div><b>PuNolChi</b><small>SENSORY HEALING</small></div></div>
+        </div>
+        <div class="plate-meta">
+          <div class="meta-item"><b>안정</b><span>초록 · 균형</span></div>
+          <div class="meta-item"><b>활력</b><span>붉은 · 에너지</span></div>
+          <div class="meta-item"><b>몰입</b><span>손 · 창조</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONCEPT -->
+<section class="block" id="concept">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">What is PuNolChi</div>
+      <h2>푸놀치는 네 개의 감각으로 이루어집니다</h2>
+      <p>‘푸드로 표현하고, 놀면, 즐거움과 자신감이 치솟는다’는 뜻. 음식을 다루는 것이 아니라, 감각을 통해 감정과 인지를 활성화하는 심리적 치유 기법입니다.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="feat reveal"><div class="k">Food</div><h3>푸드</h3><p>매일 마주하는 밥상을 치유의 재료로. 가장 익숙한 것에서 회복이 시작됩니다.</p></div>
+      <div class="feat reveal"><div class="k">Express</div><h3>표현</h3><p>말로 다 못한 감정을 색과 배치로. 내면의 소리를 밖으로 꺼냅니다.</p></div>
+      <div class="feat reveal"><div class="k">Arts</div><h3>예술</h3><p>손으로 만들고 창조하는 미적 몰입. 과정 자체가 마음의 쉼표가 됩니다.</p></div>
+      <div class="feat reveal"><div class="k">Therapy</div><h3>치료</h3><p>감각 자극으로 스트레스를 낮추고 정서 균형을 회복하는 심리 기법.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT HEALS -->
+<section class="block heal" id="heal">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">How it heals</div>
+      <h2>푸놀치는 이렇게 치유를 돕습니다</h2>
+      <p>단순한 음식 예술이 아니라, 감각을 통해 감정을 해소하고 심리적 안정을 높이는 세 가지 원리로 작동합니다.</p>
+    </div>
+    <div class="heal-grid">
+      <div class="heal-card hc1 reveal">
+        <div class="num">01 — COLOR</div>
+        <h3>색채 심리 효과</h3>
+        <p>초록색은 안정감을, 붉은색은 활력을 불러일으킵니다. 색과 감각을 활용해 마음을 표현하고 정서적 균형을 찾습니다.</p>
+      </div>
+      <div class="heal-card hc2 reveal">
+        <div class="num">02 — SENSE</div>
+        <h3>감각 기반 치유</h3>
+        <p>시각·촉각·후각을 통해 감정을 자연스럽게 해소합니다. 감각의 문을 열면 스트레스가 줄어듭니다.</p>
+      </div>
+      <div class="heal-card hc3 reveal">
+        <div class="num">03 — FLOW</div>
+        <h3>자연스러운 몰입</h3>
+        <p>손으로 음식을 배치하고 창조하는 동안 집중력이 높아지고, 감각적 몰입이 심리적 안정으로 이어집니다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PSYCHOLOGY -->
+<section class="block" id="psychology">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Psychology on the table</div>
+      <h2>밥상 위에서 일어나는 세 가지 변화</h2>
+      <p>내가 만든 창작물을 마주하는 순간, 뇌와 마음에서 실제로 이런 일이 일어납니다.</p>
+    </div>
+    <div class="psy-grid">
+      <div class="psy reveal"><div class="heart">🌿</div><div><h3>스트레스 완화</h3><p>음식을 감각적으로 경험하며 뇌가 안정되고 긴장이 풀립니다.</p></div></div>
+      <div class="psy reveal"><div class="heart">✨</div><div><h3>자존감 회복</h3><p>스스로 만든 창작물을 보며 느끼는 성취감이 자신을 세웁니다.</p></div></div>
+      <div class="psy reveal"><div class="heart">🤝</div><div><h3>사회적 연결감</h3><p>함께 실천하며 자연스럽게 소통하고 관계를 형성합니다.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FIVE MINUTE BAND -->
+<section class="block" id="start">
+  <div class="wrap">
+    <div class="band reveal">
+      <div class="wrap-in">
+        <div>
+          <h2>하루 5분, 긍정 밥상</h2>
+          <p>바쁜 일상 속 감정을 돌볼 시간이 없다면. 누구나 먹으며 실천하는 5분 밥상이 작은 쉼표이자 셀프힐링의 공간이 됩니다.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><span class="n">1</span><div><b>오늘의 감정을 고른다</b><br><span>지금 기분과 닮은 색의 음식을 골라요</span></div></div>
+          <div class="step"><span class="n">2</span><div><b>밥상 위에 표현한다</b><br><span>손으로 배치하며 감각에 몰입해요</span></div></div>
+          <div class="step"><span class="n">3</span><div><b>바라보고, 먹는다</b><br><span>창작물을 음미하며 마음을 회복해요</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FIELDS -->
+<section class="block heal" id="fields">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="sec-eyebrow">Where it works</div>
+      <h2>글로벌 웰니스 트렌드와 만나는 푸놀치</h2>
+      <p>요가와 명상이 서양의 웰니스라면, 감각과 표현을 통한 치유는 한국의 K-Healing. 다양한 현장에서 일상의 치유법으로 자리 잡습니다.</p>
+    </div>
+    <div class="field-grid">
+      <div class="field reveal"><div class="ic">🏢</div><b>기업 연수</b><span>조직 스트레스 완화</span></div>
+      <div class="field reveal"><div class="ic">🎓</div><b>교육 현장</b><span>정서·감각 발달</span></div>
+      <div class="field reveal"><div class="ic">💬</div><b>심리 상담</b><span>감정 표현 도구</span></div>
+      <div class="field reveal"><div class="ic">🌸</div><b>고령자 케어</b><span>인지·정서 활력</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="block founder">
+  <div class="wrap">
+    <div class="quote-card reveal">
+      <div class="mark">“</div>
+      <blockquote>푸드로 표현하고, 놀면서 예술을 먹으며 <span class="hl">행복이 치~솟는</span> 건강한 삶을 경험하세요.</blockquote>
+      <div class="sig">
+        <b>김지유 박사</b>
+        <span>푸놀치 창시자 · K-Healing Model</span>
+      </div>
+      <div class="tags">
+        <span class="tag-pill">#푸놀치</span>
+        <span class="tag-pill">#삶의치유예술</span>
+        <span class="tag-pill">#세상을건강하게</span>
+        <span class="tag-pill">#KTherapyPuNolChi</span>
+        <span class="tag-pill">#KHealingModel</span>
+        <span class="tag-pill">#두뇌힐링모델</span>
+        <span class="tag-pill">#푸드표현예술치료</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final">
+  <div class="wrap reveal">
+    <h2>지금, 당신의 삶에 하루 5분 푸놀치를 초대하세요</h2>
+    <p>나에서 너로, 너에서 우리로 확장되는 치유 혁명. 밥상 앞에서 당신만의 아름다운 변화가 시작됩니다.</p>
+    <a href="#top" class="btn-primary">긍정 밥상 함께하기</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand"><span class="dot">푸</span>푸놀치 · PuNolChi</a>
+      <nav class="foot-links">
+        <a href="#concept">푸놀치란</a>
+        <a href="#heal">치유 원리</a>
+        <a href="#fields">활용 분야</a>
+        <a href="#start">5분 밥상</a>
+      </nav>
+    </div>
+    <p class="copy">© 2026 푸놀치 K-Healing Model. 세상을 건강하게 소통하는 감성바람. 밥상 위의 심리학.</p>
+  </div>
+</footer>
+
+<script>
+  // header scroll state
+  const hdr=document.getElementById('hdr');
+  addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>30)});
+  // scroll reveal
+  const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
+  document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.transitionDelay=(i%4*70)+'ms';io.observe(el)});
+  function closeDrawer(){document.getElementById('drawer').classList.remove('open')}
+</script>
+</body>
+</html>
